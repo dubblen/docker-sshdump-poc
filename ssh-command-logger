@@ -1,0 +1,7 @@
+#!/bin/bash
+LOGFILE="/tmp/ssh_commands.log"
+
+COMMAND="${SSH_ORIGINAL_COMMAND:-interactive shell}"
+
+# Zápis do logu
+echo "$COMMAND" >> "$LOGFILE"

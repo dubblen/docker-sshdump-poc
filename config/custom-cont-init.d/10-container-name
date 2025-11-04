@@ -1,0 +1,6 @@
+#!/usr/bin/with-contenv bash
+# Tento skript běží při startu kontejneru (LinuxServer custom init)
+if [ -n "$CONTAINER_NAME" ]; then
+  echo "$CONTAINER_NAME" > /etc/container_name
+  echo "[custom-init] Saved CONTAINER_NAME=$CONTAINER_NAME to /etc/container_name"
+fi

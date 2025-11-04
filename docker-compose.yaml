@@ -1,0 +1,19 @@
+services:
+  openssh-server:
+    build: .
+    tty: true
+    container_name: openssh-server
+    environment:
+      - CONTAINER_NAME=dd2293629af7
+    volumes:
+      - /proc:/host_proc:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config/custom-cont-init.d:/config/custom-cont-init.d
+      #- ./config/sshd:/config/sshd
+      #- ./ssh-command-logger:/usr/local/bin/ssh-command-logger
+    cap_add:
+      - CAP_NET_RAW
+      - CAP_SYS_ADMIN
+      - CAP_NET_ADMIN
+    ports:
+      - 2223:2222
