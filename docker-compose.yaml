@@ -4,7 +4,7 @@ services:
     tty: true
     container_name: openssh-server
     environment:
-      - CONTAINER_NAME=dd2293629af7
+      - CONTAINER_NAME=37623baf7eed
     volumes:
       - /proc:/host_proc:ro
       - /var/run/docker.sock:/var/run/docker.sock
